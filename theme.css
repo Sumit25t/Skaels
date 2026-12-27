@@ -1,0 +1,200 @@
+/* Orbit glass player theme. Accent follows Settings, depth follows the slider. */
+:root {
+  --bg: #e9edf2;
+  --card: #ffffffcc;
+  --card2: #0000000d;
+  --hi: transparent;
+  --ink: #15181d;
+  --glass: #ffffffb8;
+  --edge: #ffffff;
+  --bar: #ffffffee;
+  --glow: 45%;
+}
+:root[data-theme="dark"] {
+  --bg: #0b0d12;
+  --card: #161a22;
+  --card2: #ffffff12;
+  --ink: #f4f5f7;
+  --glass: #14171fb8;
+  --edge: #ffffff1f;
+  --bar: #0e1117f2;
+  --glow: 100%;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --bg: #0b0d12;
+    --card: #161a22;
+    --card2: #ffffff12;
+    --ink: #f4f5f7;
+    --glass: #14171fb8;
+    --edge: #ffffff1f;
+    --bar: #0e1117f2;
+    --glow: 100%;
+  }
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(
+      60% 55% at 8% 20%,
+      color-mix(in srgb, #1f6fff var(--glow), transparent) 0,
+      transparent 70%
+    ),
+    radial-gradient(45% 50% at 30% 65%, #c2334d88, transparent 70%),
+    radial-gradient(
+      50% 60% at 90% 40%,
+      color-mix(in srgb, var(--blue) 35%, transparent),
+      transparent 70%
+    ),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+main {
+  background: none;
+  box-shadow: none;
+  perspective: none;
+  margin-top: 84px;
+  padding: 8px;
+}
+.card {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: 0 calc(14px * var(--d, 1)) 40px #0006;
+}
+section .card,
+.login {
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+article.card img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px #0007;
+}
+article.card .mini {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+}
+
+/* side panels must stay flat so the fixed logo and search sit on the top bar */
+body main > aside.card {
+  transform: none !important;
+  transform-style: flat;
+  backface-visibility: visible;
+  backdrop-filter: none;
+  translate: none;
+}
+
+h1,
+h3 {
+  text-shadow: none;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+}
+button,
+input[type="file"]::file-selector-button {
+  background: var(--card2);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  box-shadow: none;
+  text-shadow: none;
+}
+button:not(.link):hover {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--blue) 45%, transparent);
+}
+form button:not([type="button"]),
+.actions button {
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+}
+button.link {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  opacity: 0.75;
+}
+button.link:hover {
+  opacity: 1;
+  color: var(--blue);
+}
+.viewer button {
+  color: #fff;
+}
+.viewer .tap,
+.viewer .tap:hover {
+  background: none !important;
+  border: 0;
+  box-shadow: none !important;
+}
+input,
+textarea,
+select {
+  background: var(--card2);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: none;
+}
+.stories img {
+  border: 2px solid var(--blue);
+  animation: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 30%, transparent);
+}
+.stories .add {
+  border: 2px dashed var(--blue);
+}
+
+/* top bar */
+main::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 64px;
+  z-index: 20 !important;
+  background: var(--bar);
+  border-bottom: 1px solid var(--edge);
+}
+body main > aside.card:first-child > h1 {
+  z-index: 21 !important;
+  top: 10px !important;
+  color: var(--ink);
+}
+body main input#search {
+  position: fixed !important;
+  z-index: 21 !important;
+  top: 11px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(360px, 38vw) !important;
+  border-radius: 999px !important;
+}
+.modal,
+.viewer {
+  z-index: 40;
+}
+.toast {
+  z-index: 10050;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 72px 6px 24px;
+    padding: 0;
+  }
+  body main input#search {
+    left: auto !important;
+    right: 10px !important;
+    transform: none !important;
+    width: 58vw !important;
+  }
+}

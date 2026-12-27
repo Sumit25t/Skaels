@@ -1,0 +1,392 @@
+/* =====================================================
+   ORBIT — ROYAL 3D MOTION + HEADER ENGINE
+   Dark / Light Compatible | Responsive
+   ===================================================== */
+
+/* =====================================================
+   01. 3D CARD FOUNDATION
+   ===================================================== */
+
+.card,
+article.card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease,
+    border-color 0.35s ease;
+}
+
+/* =====================================================
+   02. ADVANCED 3D HOVER
+   ===================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  article.card:hover {
+    transform: perspective(1100px) translateY(-7px) rotateX(2deg)
+      rotateY(-1.5deg) scale(1.008);
+
+    box-shadow:
+      0 18px 35px rgba(0, 0, 0, 0.2),
+      0 5px 15px rgba(0, 0, 0, 0.1),
+      0 0 0 1px color-mix(in srgb, var(--blue) 28%, transparent),
+      0 0 25px color-mix(in srgb, var(--blue) 12%, transparent);
+  }
+
+  article.card img {
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 0.4s ease;
+  }
+
+  article.card:hover img {
+    filter: brightness(1.07);
+  }
+
+  button:not(.link):hover {
+    transform: translateY(-3px) scale(1.015);
+
+    box-shadow:
+      0 7px 0 color-mix(in srgb, var(--blued) 35%, transparent),
+      0 12px 25px rgba(0, 0, 0, 0.18),
+      0 0 18px color-mix(in srgb, var(--blue) 16%, transparent);
+  }
+}
+
+/* =====================================================
+   03. 3D BUTTON PRESS
+   ===================================================== */
+
+button:not(.link) {
+  transform: translateY(0);
+
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+button:not(.link):active {
+  transform: translateY(3px) scale(0.975) !important;
+
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* =====================================================
+   04. CARD FOCUS
+   ===================================================== */
+
+.card:focus-within {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--blue) 45%, transparent),
+    0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+/* =====================================================
+   05. ANIMATED STORIES
+   ===================================================== */
+
+.stories img {
+  animation: royalRing 3s ease-in-out infinite;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+@media (hover: hover) {
+  .stories img:hover {
+    transform: scale(1.09);
+  }
+}
+
+/* =====================================================
+   06. IMAGE MOTION
+   ===================================================== */
+
+.card img {
+  transition:
+    transform 0.45s ease,
+    filter 0.4s ease;
+}
+
+/* =====================================================
+   07. INTERACTIVE INPUTS
+   ===================================================== */
+
+input,
+textarea,
+select {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.25s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 14%, transparent) !important;
+
+  transform: translateY(-1px);
+}
+
+/* =====================================================
+   08. NAVIGATION MOTION
+   ===================================================== */
+
+main > aside:first-child > button {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  main > aside:first-child > button:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* =====================================================
+   09. CARD ENTRY ANIMATION
+   ===================================================== */
+
+@keyframes royalCardEntry {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+article.card {
+  animation: royalCardEntry 0.55s ease both;
+}
+
+/* =====================================================
+   10. STORIES GOLD / THEME PULSE
+   ===================================================== */
+
+@keyframes royalRing {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px var(--board, transparent),
+      0 0 0 3px color-mix(in srgb, var(--blue) 55%, transparent);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 2px var(--board, transparent),
+      0 0 0 4px color-mix(in srgb, var(--blue) 85%, transparent),
+      0 0 16px color-mix(in srgb, var(--blue) 30%, transparent);
+  }
+}
+
+/* =====================================================
+   11. TOAST ANIMATION
+   ===================================================== */
+
+.toast {
+  animation: royalToast 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes royalToast {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =====================================================
+   12. ORBIT TOP HEADER
+   ===================================================== */
+
+/* Header background */
+
+main::before {
+  z-index: 10000 !important;
+}
+
+/* Orbit logo */
+
+main > aside:first-child > h1 {
+  position: fixed !important;
+
+  top: 8px !important;
+  left: 20px !important;
+
+  z-index: 10001 !important;
+
+  height: 46px !important;
+  line-height: 46px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  font-size: 1.55rem !important;
+  white-space: nowrap;
+
+  display: flex;
+  align-items: center;
+}
+
+/* =====================================================
+   13. MAIN HEADER SEARCH
+   ===================================================== */
+
+/*
+  If #search and Search people are the same input,
+  #search gets header positioning.
+  A separate People search stays inside its panel.
+*/
+
+#search {
+  position: fixed !important;
+
+  top: 10px !important;
+  left: 50% !important;
+  right: auto !important;
+
+  transform: translateX(-50%) !important;
+
+  width: min(320px, 35vw) !important;
+  max-width: 320px !important;
+  height: 42px !important;
+
+  margin: 0 !important;
+  box-sizing: border-box !important;
+
+  z-index: 10001 !important;
+
+  border-radius: 12px !important;
+}
+
+/* Separate People search */
+
+input[placeholder="Search people"]:not(#search) {
+  position: relative !important;
+
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+
+  transform: none !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 42px !important;
+
+  margin: 0 !important;
+  box-sizing: border-box !important;
+
+  z-index: auto !important;
+}
+
+/* Search focus */
+
+#search:focus,
+input[placeholder="Search people"]:focus {
+  outline: none !important;
+}
+
+/* =====================================================
+   14. MOBILE RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 600px) {
+  /* Card motion */
+
+  article.card:hover {
+    transform: none;
+  }
+
+  article.card:active {
+    transform: scale(0.985);
+  }
+
+  /* Button motion */
+
+  button:not(.link):hover {
+    transform: none;
+  }
+
+  button:not(.link):active {
+    transform: scale(0.97);
+  }
+
+  /* Stories */
+
+  .stories img {
+    animation-duration: 4s;
+  }
+
+  /* Mobile header logo */
+
+  main > aside:first-child > h1 {
+    top: 7px !important;
+    left: 12px !important;
+
+    font-size: 1.2rem !important;
+
+    height: 44px !important;
+    line-height: 44px !important;
+  }
+
+  /* Only main header search moves */
+
+  #search {
+    top: 9px !important;
+
+    left: auto !important;
+    right: 10px !important;
+
+    transform: none !important;
+
+    width: min(55vw, 230px) !important;
+    max-width: 230px !important;
+    height: 40px !important;
+  }
+
+  /* Separate People search remains in panel */
+
+  input[placeholder="Search people"]:not(#search) {
+    position: relative !important;
+
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+
+    transform: none !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 42px !important;
+  }
+}
+
+/* =====================================================
+   15. ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
